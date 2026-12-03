@@ -14,6 +14,7 @@ const App = () => {
       path: "/",
       element: (
         <div>
+          <Navbar />
           <Home2 />
         </div>
       ),
@@ -22,6 +23,7 @@ const App = () => {
       path: "/movies",
       element: (
         <div>
+          <Navbar />
           <Movies />
         </div>
       ),
@@ -47,6 +49,7 @@ const App = () => {
       path: "/my-bookings",
       element: (
         <div>
+          <Navbar />
           <MyBookings />
         </div>
       ),
@@ -55,6 +58,7 @@ const App = () => {
       path: "/favorite",
       element: (
         <div>
+          <Navbar />
           <Favorite />
         </div>
       ),
