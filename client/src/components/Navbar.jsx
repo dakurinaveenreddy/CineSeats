@@ -31,7 +31,8 @@ const Navbar = () => {
 
         <NavLink
           onClick={() => {
-            (scrollTo(0, 0), setIsOpen(false));
+            scrollTo(0, 0);
+            setIsOpen(false);
           }}
           to="/"
         >
@@ -39,7 +40,8 @@ const Navbar = () => {
         </NavLink>
         <NavLink
           onClick={() => {
-            (scrollTo(0, 0), setIsOpen(false));
+            scrollTo(0, 0);
+            setIsOpen(false);
           }}
           to="/movies"
         >
@@ -47,7 +49,8 @@ const Navbar = () => {
         </NavLink>
         <NavLink
           onClick={() => {
-            (scrollTo(0, 0), setIsOpen(false));
+            scrollTo(0, 0);
+            setIsOpen(false);
           }}
           to="/my-bookings"
         >
@@ -55,7 +58,8 @@ const Navbar = () => {
         </NavLink>
         <NavLink
           onClick={() => {
-            (scrollTo(0, 0), setIsOpen(false));
+            scrollTo(0, 0);
+            setIsOpen(false);
           }}
           to="/my-bookings"
         >
@@ -63,7 +67,8 @@ const Navbar = () => {
         </NavLink>
         <NavLink
           onClick={() => {
-            (scrollTo(0, 0), setIsOpen(false));
+            scrollTo(0, 0);
+            setIsOpen(false);
           }}
           to="/favorite"
         >
