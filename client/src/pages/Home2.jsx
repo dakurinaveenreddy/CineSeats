@@ -2,6 +2,7 @@ import React from "react";
 import HeroSection from "../components/HeroSection";
 import FeatureSection from "../components/FeatureSection";
 import TrailerSection from "../components/TrailerSection";
+import Footer2 from "../components/Footer2";
 
 const Home2 = () => {
   return (
@@ -9,6 +10,7 @@ const Home2 = () => {
       <HeroSection />
       <FeatureSection />
       <TrailerSection />
+      <Footer2 />
     </div>
   );
 };

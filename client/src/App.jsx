@@ -7,7 +7,13 @@ import MovieDetails from "./pages/MovieDetails";
 import SeatLayout from "./pages/SeatLayout";
 import MyBookings from "./pages/MyBookings";
 import Favorite from "./pages/Favorite";
-
+import Footer2 from "./components/Footer2";
+import { Toaster } from "react-hot-toast";
+import Dashboard from "./pages/admin/Dashboard";
+import AddShow from "./pages/admin/AddShow";
+import Layout from "./pages/admin/Layout";
+import ListBookings from "./pages/admin/ListBookings";
+import ListShows2 from "./pages/admin/ListShows2";
 const App = () => {
   const router = createBrowserRouter([
     {
@@ -25,6 +31,7 @@ const App = () => {
         <div>
           <Navbar />
           <Movies />
+          <Footer2 />
         </div>
       ),
     },
@@ -32,7 +39,9 @@ const App = () => {
       path: "/movies/:id",
       element: (
         <div>
+          <Navbar />
           <MovieDetails />
+          <Footer2 />
         </div>
       ),
     },
@@ -41,7 +50,9 @@ const App = () => {
       path: "/movies/:id/:date",
       element: (
         <div>
+          <Navbar />
           <SeatLayout />
+          <Footer2 />
         </div>
       ),
     },
@@ -51,6 +62,7 @@ const App = () => {
         <div>
           <Navbar />
           <MyBookings />
+          <Footer2 />
         </div>
       ),
     },
@@ -60,6 +72,50 @@ const App = () => {
         <div>
           <Navbar />
           <Favorite />
+          <Footer2 />
+        </div>
+      ),
+    },
+    {
+      path: "/admin/*",
+      element: (
+        <div>
+          <Layout />
+        </div>
+      ),
+      children: [
+        {
+          index: true,
+          element: (
+            <div>
+              <Dashboard />
+            </div>
+          ),
+        },
+        {
+          path: "add-shows",
+          element: (
+            <div>
+              <AddShow />
+            </div>
+          ),
+        },
+        {
+          path: "list-shows",
+          element: (
+            <div>
+              <ListShows2 />
+            </div>
+          ),
+        },
+      ],
+    },
+
+    {
+      path: "list-bookings",
+      element: (
+        <div>
+          <ListBookings />
         </div>
       ),
     },
@@ -67,6 +123,7 @@ const App = () => {
 
   return (
     <>
+      <Toaster />
       <RouterProvider router={router} />
     </>
   );
