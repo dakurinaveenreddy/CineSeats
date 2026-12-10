@@ -108,16 +108,15 @@ const App = () => {
             </div>
           ),
         },
+        {
+          path: "list-bookings",
+          element: (
+            <div>
+              <ListBookings />
+            </div>
+          ),
+        },
       ],
-    },
-
-    {
-      path: "list-bookings",
-      element: (
-        <div>
-          <ListBookings />
-        </div>
-      ),
     },
   ]);
 
