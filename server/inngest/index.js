@@ -7,7 +7,7 @@ export const inngest = new Inngest({ id: "movie-ticket-booking" });
 //Inngest Functions to save user data to a database
 
 const syncUserCreation = inngest.createFunction(
-  { id: "sync-user-from-clerk", trigger: [{ event: "user.created" }] },
+  { id: "sync-user-from-clerk", trigger: [{ event: "clerk/user.created" }] },
 
   async ({ event }) => {
     const { id, first_name, last_name, email_address, image_url } = event.data;
@@ -24,7 +24,7 @@ const syncUserCreation = inngest.createFunction(
 // Inngest Function to delete user from database
 
 const syncUserDeletion = inngest.createFunction(
-  { id: "delete-user-with-clerk", trigger: [{ event: "user.deleted" }] },
+  { id: "delete-user-with-clerk", trigger: [{ event: "clerk/user.deleted" }] },
 
   async ({ event }) => {
     const { id } = event.data;
@@ -34,7 +34,7 @@ const syncUserDeletion = inngest.createFunction(
 
 //inngest Function to updated user data in database
 const syncUserUpdation = inngest.createFunction(
-  { id: "update-user-with-clerk", trigger: [{ event: "user.updated" }] },
+  { id: "update-user-with-clerk", trigger: [{ event: "clerk/user.updated" }] },
 
   async ({ event }) => {
     const { id, first_name, last_name, email_address, image_url } = event.data;
