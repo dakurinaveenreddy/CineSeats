@@ -26,6 +26,10 @@ app.get("/", (req, res) => {
 
 app.use("/api/inngest", serve({ client: inngest, functions }));
 
-app.listen(process.env.PORT, () => {
-  console.log(`Server listening at 3000`);
-});
+export default app;
+
+if (process.env.NODE_ENC !== "production") {
+  app.listen(process.env.PORT, () => {
+    console.log(`Server listening at 3000`);
+  });
+}
