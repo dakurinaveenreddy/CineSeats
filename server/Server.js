@@ -1,6 +1,5 @@
 import express from "express";
 import cors from "cors";
-import mongoose from "mongoose";
 import "dotenv/config";
 import { connectDB } from "./db.js";
 import user from "./models/User.js";

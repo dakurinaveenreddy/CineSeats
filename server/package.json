@@ -5,7 +5,7 @@
   "main": "Server.js",
   "type": "module",
   "scripts": {
-    "Server": "nodemon Server.js",
+    "server": "nodemon Server.js",
     "start": "node server.js"
   },
   "keywords": [],
