@@ -1,6 +1,5 @@
 import { Inngest } from "inngest";
 import user from "../models/User.js";
-import { Error } from "mongoose";
 
 // Create a client to sen and receive events
 export const inngest = new Inngest({ id: "movie-ticket-booking" });
@@ -16,6 +15,7 @@ const syncUserCreation = inngest.createFunction(
     console.log("EVENT DATA:", JSON.stringify(event.data, null, 2));
     console.log("USER DATA:", JSON.stringify(userData, null, 2));
     console.log("EMAIL ADDRESSES:", userData.email_addresses);
+
     const { id, first_name, last_name, email_addresses, image_url } = userData;
     const email = email_addresses?.[0]?.email_address;
     if (!email) {
