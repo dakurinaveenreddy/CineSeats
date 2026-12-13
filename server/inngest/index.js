@@ -19,7 +19,7 @@ const syncUserCreation = inngest.createFunction(
     const { id, first_name, last_name, email_addresses, image_url } = userData;
     const email = email_addresses?.[0]?.email_address;
     if (!email) {
-      throw new Error("no email address is found");
+      throw new Error("DEBUG PAYLOAD: " + JSON.stringify(event.data));
     }
     const newUser = {
       _id: id,
