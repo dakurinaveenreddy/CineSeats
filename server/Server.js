@@ -14,7 +14,7 @@ app.use(cors());
 app.use(clerkMiddleware());
 
 // Database
-connectDB();
+await connectDB();
 
 //model
 
