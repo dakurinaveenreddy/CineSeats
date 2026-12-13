@@ -12,6 +12,10 @@ const syncUserCreation = inngest.createFunction(
 
   async ({ event }) => {
     const userData = event.data.data ?? event.data;
+
+    console.log("EVENT DATA:", JSON.stringify(event.data, null, 2));
+    console.log("USER DATA:", JSON.stringify(userData, null, 2));
+    console.log("EMAIL ADDRESSES:", userData.email_addresses);
     const { id, first_name, last_name, email_addresses, image_url } = userData;
     const email = email_addresses?.[0]?.email_address;
     if (!email) {
