@@ -10,11 +10,15 @@ const syncUserCreation = inngest.createFunction(
   { id: "sync-user-from-clerk", triggers: [{ event: "clerk/user.created" }] },
 
   async ({ event }) => {
-    const userData = event.data.data ?? event.data;
+    const userData = Array.isArray(event.data)
+      ? event.data[0]?.data
+      : (event.data?.data ?? event.data);
 
-    console.log("EVENT DATA:", JSON.stringify(event.data, null, 2));
     console.log("USER DATA:", JSON.stringify(userData, null, 2));
-    console.log("EMAIL ADDRESSES:", userData.email_addresses);
+
+    console.log("EMAIL ARRAY:", userData?.email_addresses);
+
+    console.log("PRIMARY EMAIL ID:", userData?.primary_email_address_id);
 
     const { id, first_name, last_name, email_addresses, image_url } = userData;
     const email = email_addresses?.[0]?.email_address;
