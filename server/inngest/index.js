@@ -1,5 +1,6 @@
 import { Inngest } from "inngest";
 import user from "../models/User.js";
+import { Error } from "mongoose";
 
 // Create a client to sen and receive events
 export const inngest = new Inngest({ id: "movie-ticket-booking" });
@@ -10,15 +11,19 @@ const syncUserCreation = inngest.createFunction(
   { id: "sync-user-from-clerk", triggers: [{ event: "clerk/user.created" }] },
 
   async ({ event }) => {
-    const { id, first_name, last_name, email_addresses, image_url } =
-      event.data;
-    const userData = {
+    const userData = event.data.data ?? event.data;
+    const { id, first_name, last_name, email_addresses, image_url } = userData;
+    const email = email_addresses?.[0]?.email_address;
+    if (!email) {
+      throw new Error("no email address is found");
+    }
+    const newUser = {
       _id: id,
-      email: email_addresses[0].email_address,
+      email: email,
       name: first_name + "-" + last_name,
       image: image_url,
     };
-    await user.create(userData);
+    await user.create(newUser);
   },
 );
 
