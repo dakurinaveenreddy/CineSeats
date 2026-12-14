@@ -11,7 +11,7 @@ export const getNowPlayingMovies = async (req, res) => {
         headers: { Authorization: `Bearer ${process.env.TMDB_API_KEY}` },
       },
     );
-    const movies = data;
+    const movies = data.results;
     res.json({ success: true, movies: movies });
   } catch (error) {
     console.error(error);
@@ -82,7 +82,7 @@ export const addShow = async (req, res) => {
 // API to get all shows from the database
 export const getShows = async (req, res) => {
   try {
-    const shows = await Show.find({ showDateTime: { $gte: new Date() } })
+    const shows = await Show.find({ showDateTime: { $gte: "2025-05-17" } })
       .populate("movie")
       .sort({ showDateTime: 1 });
     //filter unique shows
@@ -101,9 +101,9 @@ export const getShow = async (req, res) => {
     //get all upcoming shows for the movie
     const shows = await Show.find({
       movie: movieId,
-      showdDateTime: { $gte: new Date() },
+      showdDateTime: { $gte: "2025-05-17" },
     });
-    const movie = await Movie.findById({ movieId });
+    const movie = await Movie.findOne({ _id: movieId });
     const dateTime = {};
     shows.forEach((show) => {
       const date = show.showDateTime.toISOString().split("T")[0];
