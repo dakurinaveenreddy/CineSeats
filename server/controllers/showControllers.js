@@ -74,7 +74,7 @@ export const addShow = async (req, res) => {
     }
     res.json({ success: true, message: "Show Added successfully" });
   } catch (error) {
-    console.error(error);
+    console.log(error);
     res.json({ success: false, message: error.message });
   }
 };
@@ -89,7 +89,7 @@ export const getShows = async (req, res) => {
     const uniqueShows = new Set(shows.map((show) => show.movie));
     res.json({ success: true, shows: Array.from(uniqueShows) });
   } catch (error) {
-    console.error(error);
+    console.log(error);
     res.json({ success: false, message: error.message });
   }
 };
@@ -114,7 +114,7 @@ export const getShow = async (req, res) => {
     });
     res.json({ success: true, movie, dateTime });
   } catch (error) {
-    console.error(error);
+    console.log(error);
     res.json({ success: false, message: error.message });
   }
 };

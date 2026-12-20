@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { useState } from "react";
-import { Children } from "react";
 import { createContext } from "react";
 import axios from "axios";
 import { useAuth, useUser } from "@clerk/react";
@@ -24,6 +23,8 @@ export const AppProvider = ({ children }) => {
 
   const fetchIsAdmin = async () => {
     try {
+      const token = await getToken();
+
       const { data } = await axios.get("/api/admin/is-admin", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
@@ -34,7 +35,7 @@ export const AppProvider = ({ children }) => {
         toast.error("Your are not authorized to access admin dashboard");
       }
     } catch (error) {
-      console.log(error);
+      console.log(error, "hi");
     }
   };
 

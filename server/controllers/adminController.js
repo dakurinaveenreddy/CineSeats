@@ -5,7 +5,7 @@ import Show from "../models/Show.js";
 import user from "../models/User.js";
 
 export const isAdmin = async (req, res) => {
-  res.jon({ success: true, isAdmin: true });
+  res.json({ success: true, isAdmin: true });
 };
 
 export const getDashBoardData = async (req, res) => {
@@ -27,7 +27,7 @@ export const getDashBoardData = async (req, res) => {
     res.json({ success: true, dashBoardData });
   } catch (error) {
     console.log(error);
-    res.jon({ success: false, message: error.message });
+    res.json({ success: false, message: error.message });
   }
 };
 
@@ -40,7 +40,7 @@ export const getAllShows = async (req, res) => {
     res.json({ success: true, shows });
   } catch (error) {
     console.log(error);
-    res.jon({ success: false, message: error.message });
+    res.json({ success: false, message: error.message });
   }
 };
 
@@ -52,6 +52,6 @@ export const getAllBookings = async (req, res) => {
       .sort({ createdAt: -1 });
   } catch (error) {
     console.log(error);
-    res.jon({ success: false, message: error.message });
+    res.json({ success: false, message: error.message });
   }
 };

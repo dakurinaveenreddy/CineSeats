@@ -47,8 +47,16 @@ export const updateFavorite = async (req, res) => {
 
 export const getFavorites = async (req, res) => {
   try {
+    const { userId } = req.auth();
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: "User not authenticated",
+      });
+    }
+
     const user = await clerkClient.users.getUser(req.auth().userId);
-    const favorites = user.privateMetadata.favorites;
+    const favorites = user.privateMetadata.favorites || [];
 
     //Getting movies from database
     const movies = await Movie.find({ _id: { $in: favorites } });
