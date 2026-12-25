@@ -4,8 +4,6 @@ export const protectAdmin = async (req, res, next) => {
   try {
     const { userId } = req.auth();
 
-    console.log("User ID:", userId);
-
     if (!userId) {
       return res.status(401).json({
         success: false,
@@ -22,7 +20,8 @@ export const protectAdmin = async (req, res, next) => {
     }
     next();
   } catch (error) {
-    console.log("hello");
+    console.log(error);
+
     return res.status(500).json({ success: false, message: "not authorized" });
   }
 };

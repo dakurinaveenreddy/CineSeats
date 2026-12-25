@@ -24,10 +24,12 @@ export const AppProvider = ({ children }) => {
   const fetchIsAdmin = async () => {
     try {
       const token = await getToken();
-
+      console.log("Token availbe", !!token);
       const { data } = await axios.get("/api/admin/is-admin", {
-        headers: { Authorization: `Bearer ${await getToken()}` },
+        headers: { Authorization: `Bearer ${token}` },
       });
+
+      console.log("Admin response:", data);
       setIsAdmin(data.isAdmin);
 
       if (!data.isAdmin && location.pathname.startsWith("/admin")) {
@@ -42,6 +44,7 @@ export const AppProvider = ({ children }) => {
   const fetchShows = async () => {
     try {
       const { data } = await axios.get("/api/show/all");
+      console.log("Shows response:", data);
       if (data.sucess) {
         setShows(data.shows);
       } else {
@@ -55,7 +58,7 @@ export const AppProvider = ({ children }) => {
       const { data } = await axios.get("/api/user/favorites", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
-
+      console.log("Favorites response:", data);
       if (data.success) {
         setFavoriteMovies(data.movies);
       } else {
