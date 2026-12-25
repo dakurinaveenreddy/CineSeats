@@ -29,11 +29,11 @@ export const AppProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${token}` },
       });
 
-      console.log("Admin response:", data);
       setIsAdmin(data.isAdmin);
 
       if (!data.isAdmin && location.pathname.startsWith("/admin")) {
         navigate("/");
+
         toast.error("Your are not authorized to access admin dashboard");
       }
     } catch (error) {
@@ -45,12 +45,15 @@ export const AppProvider = ({ children }) => {
     try {
       const { data } = await axios.get("/api/show/all");
       console.log("Shows response:", data);
-      if (data.sucess) {
+      if (data.success) {
         setShows(data.shows);
       } else {
-        toast.error(data.message);
+        console.log("Shows error;", data.message);
+        toast.error("hi");
       }
-    } catch (error) {}
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const fetchFavoriteMovies = async () => {
@@ -58,7 +61,7 @@ export const AppProvider = ({ children }) => {
       const { data } = await axios.get("/api/user/favorites", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
-      console.log("Favorites response:", data);
+
       if (data.success) {
         setFavoriteMovies(data.movies);
       } else {

@@ -17,7 +17,7 @@ import ListBookings from "./pages/admin/ListBookings";
 import ListShows2 from "./pages/admin/ListShows2";
 import Loading from "./components/Loading";
 import { SignIn } from "@clerk/react";
-import { useAppContext } from "./context/AppContect";
+import { useAppContext } from "./context/AppContext";
 
 const App = () => {
   const isAdminRoute = useLocation().pathname.startsWith("/admin");
