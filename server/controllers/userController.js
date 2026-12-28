@@ -27,7 +27,7 @@ export const updateFavorite = async (req, res) => {
     if (!user.privateMetadata.favorites) {
       user.privateMetadata.favorites = [];
     }
-    if (!userId.privateMetadata.favorites.includes(movieId)) {
+    if (!user.privateMetadata.favorites.includes(movieId)) {
       user.privateMetadata.favorites.push(movieId);
     } else {
       user.privateMetadata.favorites = user.privateMetadata.favorites.filter(

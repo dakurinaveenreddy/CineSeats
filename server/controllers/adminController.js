@@ -15,7 +15,7 @@ export const getDashBoardData = async (req, res) => {
       showDateTime: { $gte: new Date() },
     }).populate("movie");
     const totaluser = await user.countDocuments();
-    const dashBoardData = {
+    const dashboardData = {
       totalBookings: bookings.length,
       totalRevenue: bookings.reduce(
         (acc, bookings) => acc + bookings.amount,
@@ -24,7 +24,7 @@ export const getDashBoardData = async (req, res) => {
       activeShows,
       totaluser,
     };
-    res.json({ success: true, dashBoardData });
+    res.json({ success: true, dashboardData });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: error.message });
@@ -48,8 +48,10 @@ export const getAllBookings = async (req, res) => {
   try {
     const bookings = await Booking.find({})
       .populate("user")
-      .populate({ path: "show", populate: { path: movie } })
+      .populate({ path: "show", populate: { path: "movie" } })
       .sort({ createdAt: -1 });
+
+    res.json({ success: true, bookings });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: error.message });

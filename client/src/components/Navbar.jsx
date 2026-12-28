@@ -5,11 +5,14 @@ import { assets } from "../assets/assets";
 import { MenuIcon, Search, SearchIcon, TicketPlus, XIcon } from "lucide-react";
 import { useState } from "react";
 import { useClerk, UserButton, useUser } from "@clerk/react";
+import { useAppContext } from "../context/AppContext";
 const Navbar = () => {
   const [isopen, setIsOpen] = useState(false);
   const { user } = useUser();
   const { openSignIn } = useClerk();
   const navigate = useNavigate();
+
+  const { favoriteMovies } = useAppContext();
   return (
     <div className="fixed top-0 left-0 z-50 w-full flex items-center justify-between px-6 md:px-16 lg:px-36 py-5">
       <NavLink to="/">
@@ -65,15 +68,17 @@ const Navbar = () => {
         >
           Releases
         </NavLink>
-        <NavLink
-          onClick={() => {
-            scrollTo(0, 0);
-            setIsOpen(false);
-          }}
-          to="/favorite"
-        >
-          Favorite
-        </NavLink>
+        {favoriteMovies.length > 0 && (
+          <NavLink
+            onClick={() => {
+              scrollTo(0, 0);
+              setIsOpen(false);
+            }}
+            to="/favorite"
+          >
+            Favorite
+          </NavLink>
+        )}
       </div>
 
       <div className="flex items-center gap-8">
