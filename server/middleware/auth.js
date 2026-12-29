@@ -12,7 +12,7 @@ export const protectAdmin = async (req, res, next) => {
     }
 
     const user = await clerkClient.users.getUser(userId);
-    console.log("User fetched:", userId);
+
     if (user.privateMetadata.role !== "admin") {
       return res
         .status(403)
