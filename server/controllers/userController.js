@@ -8,12 +8,16 @@ export const getUserBookings = async (req, res) => {
   try {
     const user = req.auth().userId;
     const bookings = await Booking.find({ user })
-      .populate({ path: "show", populate: { path: "movie" } })
+      .populate({
+        path: "show",
+        populate: { path: "movie", model: "Movie" },
+      })
       .sort({ createdAt: -1 });
-    res.json({ success: true, bookings });
+    console.log("bookings", bookings);
+    return res.json({ success: true, bookings });
   } catch (error) {
     console.error(error);
-    res.json({ success: false, message: error.message });
+    return res.json({ success: false, message: error.message });
   }
 };
 

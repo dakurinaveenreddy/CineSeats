@@ -46,6 +46,7 @@ const SeatLayout = () => {
     if (occupiedSeats.includes(seatId)) {
       return toast("This seat is already booked");
     }
+
     setSelectedSeats((prev) =>
       prev.includes(seatId)
         ? prev.filter((seat) => seat !== seatId)
@@ -62,7 +63,7 @@ const SeatLayout = () => {
               key={seatId}
               onClick={() => handleSeatClick(seatId)}
               className={`h-8 w-8 rounded border border-primary/60 cursor-pointer
-                 ${selectedSeats.includes(seatId) && "bg-primary text-white"}${occupiedSeats.includes(seatId) && "opacity-50"}`}
+                 ${selectedSeats.includes(seatId) ? "bg-primary text-white" : ""}${occupiedSeats.includes(seatId) ? "opacity-20" : ""}`}
             >
               {seatId}
             </button>
@@ -71,35 +72,25 @@ const SeatLayout = () => {
       </div>
     </div>
   );
-  const getOccupiedSeats = async () => {
-    try {
-      const { data } = await axios.get(
-        `/api/bookings/seats/${selectedTime.showId}`,
-      );
-      console.log(data);
-      if (data.success) {
-        setOccuipedSeats(data.occupiedSeats);
-      } else {
-        toast.error(data.message);
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  };
 
   const bookTickets = async () => {
     try {
-      if (!user) return toast.error("Please to login to proceed");
-      if (!selectedTime || !selectedSeats.length)
+      if (!user) {
+        return toast.error("Please to login to proceed");
+      }
+
+      if (!selectedTime || !selectedSeats.length) {
         return toast.error("please select a time and seats");
-      const { data } = await axios.get(
+      }
+
+      const { data } = await axios.post(
         "/api/booking/create",
         { showId: selectedTime.showId, selectedSeats },
         {
           headers: { Authorization: `Bearer ${await getToken()}` },
         },
       );
-
+      console.log(data);
       if (data.success) {
         toast.success(data.message);
         navigate(`/my-bookings`);
@@ -108,6 +99,22 @@ const SeatLayout = () => {
       }
     } catch (error) {
       toast.error(error.message);
+    }
+  };
+
+  const getOccupiedSeats = async () => {
+    try {
+      const { data } = await axios.get(
+        `/api/booking/seats/${selectedTime.showId}`,
+      );
+      console.log(data);
+      if (data.success) {
+        setOccuipedSeats(data.OccupiedSeats);
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      console.log(error);
     }
   };
 

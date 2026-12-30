@@ -20,9 +20,9 @@ const MyBookings = () => {
       const { data } = await axios.get("/api/user/bookings", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
-
+      console.log("BOOKING DATA:", JSON.stringify(data.bookings, null, 2));
       if (data.success) {
-        setBooking(data.Booking);
+        setBooking(data.bookings);
       }
     } catch (error) {
       console.log(error);
