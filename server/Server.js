@@ -15,7 +15,7 @@ const app = express();
 
 // Stripe Webhooks Route
 app.use(
-  "api/stripe",
+  "/api/stripe",
   express.raw({ type: "application/json" }),
   stripeWebHooks,
 );

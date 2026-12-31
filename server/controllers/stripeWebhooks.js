@@ -19,34 +19,32 @@ export const stripeWebHooks = async (request, response) => {
 
   try {
     switch (event.type) {
-      case "payment_intent.succeeded":
-        {
-          console.log("2");
-          const paymentIntent = event.data.object;
-          const sessionList = await stripeInstance.checkout.sessions.list({
-            payment_intent: paymentIntent.id,
-          });
+      case "payment_intent.succeeded": {
+        console.log("2");
+        const paymentIntent = event.data.object;
+        const sessionList = await stripeInstance.checkout.sessions.list({
+          payment_intent: paymentIntent.id,
+        });
 
-          const session = sessionList.data[0];
-          const { bookingId } = session.metadata;
-          // console.log("bookingId", bookingId);
-          const value = await Booking.findByIdAndUpdate(
-            bookingId,
-            {
-              $set: {
-                isPaid: true,
-                paymentLink: "",
-              },
+        const session = sessionList.data[0];
+        const { bookingId } = session.metadata;
+        // console.log("bookingId", bookingId);
+        const value = await Booking.findByIdAndUpdate(
+          bookingId,
+          {
+            $set: {
+              isPaid: true,
+              paymentLink: "",
             },
-            { new: true },
-          );
+          },
+          { new: true },
+        );
 
-          console.log("1", value?._id);
-          console.log("2", value?.isPaid);
-          console.log("3", value);
-        }
-
+        console.log("1", value?._id);
+        console.log("2", value?.isPaid);
+        console.log("3", value);
         break;
+      }
 
       default:
         console.log("Unhandled event type", event.type);
