@@ -90,14 +90,16 @@ const SeatLayout = () => {
           headers: { Authorization: `Bearer ${await getToken()}` },
         },
       );
+
       console.log(data);
+
       if (data.success) {
-        toast.success(data.message);
-        navigate(`/my-bookings`);
+        window.location.href = data.url;
       } else {
         toast.error(data.message);
       }
     } catch (error) {
+      console.log("hi", error);
       toast.error(error.message);
     }
   };

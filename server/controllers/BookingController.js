@@ -1,6 +1,6 @@
 import Booking from "../models/Booking.js";
 import Show from "../models/Show.js";
-import stripe from stripe;
+import stripe from "stripe";
 const checkSeatsAvailability = async (showId, selectedSeats) => {
   try {
     const showDate = await Show.findById(showId);
@@ -50,40 +50,39 @@ export const createBooking = async (req, res) => {
 
     //Stripe Gatewy Initilaize
 
-    const stripeInstance = new stripe(process.env.STRIPE_PUBLISHABLE_KEY)
-  // Creating line items to for Stripe
+    const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY);
+    // Creating line items to for Stripe
 
-  const line_items=[{
-    price_data:{
-      currency:"usd",
-      product_data:{
-        name:showData.movie.title
+    const line_items = [
+      {
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: showData.movie.title,
+          },
+          unit_amount: Math.floor(booking.amount) * 100,
+        },
+        quantity: 1,
       },
-      unit_amount:Math.floor(booking.amount)*100
-    },
-    quantity:1
-  }]
+    ];
 
-  const session =await stripeInstance.checkout.session.create({
-    success_url:`${origin}/loading/my-bookings`,
-    cancel_url:`${origin}/my-bookings`,
-    line_items:line_items,
-    mode:'payment',
-    metadata:{
-      bookingId:booking._id.toString()
-    },
-    expires_at:Math.floor(Date.now()/1000)+30*60 // expires in 30 minutes
-  })
+    const session = await stripeInstance.checkout.sessions.create({
+      success_url: `${origin}/loading/my-bookings`,
+      cancel_url: `${origin}/my-bookings`,
+      line_items: line_items,
+      mode: "payment",
+      metadata: {
+        bookingId: booking._id.toString(),
+      },
+      expires_at: Math.floor(Date.now() / 1000) + 30 * 60, // expires in 30 minutes
+    });
 
+    booking.paymentLink = session.url;
+    await booking.save();
 
-  booking.paymentLink = session.url
-  await booking.save()
-
-
-
-    return res.json({ success: true, url:session.url });
+    return res.json({ success: true, url: session.url });
   } catch (error) {
-    console.log(error.message);
+    console.log("hi", error.message);
     return res.json({ success: false, message: error.message });
   }
 };
