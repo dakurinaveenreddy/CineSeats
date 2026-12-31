@@ -9,9 +9,16 @@ import showRouter from "./routes/showRoutes.js";
 import bookingRouter from "./routes/BookingRoutes.js";
 import adminRouter from "./routes/adminRoutes.js";
 import userRouter from "./routes/userRoutes.js";
+import { stripeWebHooks } from "./controllers/stripeWebhooks.js";
 
 const app = express();
 
+// Stripe Webhooks Route
+app.use(
+  "api/stripe/",
+  express.raw({ type: "application/json" }),
+  stripeWebHooks,
+);
 //Middleware
 app.use(cors());
 app.use(express.json());
