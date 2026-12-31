@@ -1,7 +1,8 @@
-import stripe, { Stripe } from "stripe";
-import Booking from ".././models/Booking.js";
+import stripe from "stripe";
+import Booking from "../models/Booking.js";
 export const stripeWebHooks = async (request, response) => {
-  const stripeInstance = new stripe(process.env.STRIPE_WEBHOOK_SECRET);
+  console.log("1");
+  const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY);
   const sig = request.headers["stripe-signature"];
 
   let event;
@@ -13,24 +14,38 @@ export const stripeWebHooks = async (request, response) => {
       process.env.STRIPE_WEBHOOK_SECRET,
     );
   } catch (error) {
-    return response.status(400).send(`Webhook Error:${error}`);
+    return response.status(400).send(`Webhook Error:${error.message}`);
   }
 
   try {
     switch (event.type) {
       case "payment_intent.succeeded":
         {
+          console.log("2");
           const paymentIntent = event.data.object;
           const sessionList = await stripeInstance.checkout.sessions.list({
             payment_intent: paymentIntent.id,
           });
+
+          const session = sessionList.data[0];
+          const { bookingId } = session.metadata;
+          // console.log("bookingId", bookingId);
+          const value = await Booking.findByIdAndUpdate(
+            bookingId,
+            {
+              $set: {
+                isPaid: true,
+                paymentLink: "",
+              },
+            },
+            { new: true },
+          );
+
+          console.log("1", value?._id);
+          console.log("2", value?.isPaid);
+          console.log("3", value);
         }
-        const session = sessionList.data[0];
-        const { bookingId } = session.metadata;
-        await Booking.findByIdAndUpdate(bookingId, {
-          isPaid: true,
-          paymentLink: "",
-        });
+
         break;
 
       default:

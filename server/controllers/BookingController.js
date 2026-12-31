@@ -82,7 +82,7 @@ export const createBooking = async (req, res) => {
 
     return res.json({ success: true, url: session.url });
   } catch (error) {
-    console.log("hi", error.message);
+    console.log(error.message);
     return res.json({ success: false, message: error.message });
   }
 };

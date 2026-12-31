@@ -7,13 +7,14 @@ import Movie from "../models/Movie.js";
 export const getUserBookings = async (req, res) => {
   try {
     const user = req.auth().userId;
+    console.log(user);
     const bookings = await Booking.find({ user })
       .populate({
         path: "show",
         populate: { path: "movie", model: "Movie" },
       })
       .sort({ createdAt: -1 });
-    console.log("bookings", bookings);
+
     return res.json({ success: true, bookings });
   } catch (error) {
     console.error(error);
