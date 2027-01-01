@@ -58,7 +58,7 @@ const syncUserUpdation = inngest.createFunction(
 const releaseSeatsAndDeleteBooking = inngest.createFunction(
   {
     id: "release-seats-delete-booking",
-    triggers: [{ event: "app/checkpayment" }],
+    event: "app/checkpayment",
   },
 
   async ({ event, step }) => {
