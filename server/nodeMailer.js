@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
 
 const sendEmail = async ({ to, subject, body }) => {
   console.log("EMAIL BODY", body);
-  console.log("STARTS WITH HTML", body.startWith("<div"));
+  console.log("STARTS WITH HTML", body.startsWith("<div"));
   const response = await transporter.sendMail({
     from: process.env.SENDER_EMAIL,
     to,
