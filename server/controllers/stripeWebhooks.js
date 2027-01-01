@@ -1,7 +1,6 @@
 import stripe from "stripe";
 import Booking from "../models/Booking.js";
 export const stripeWebHooks = async (request, response) => {
-  console.log("1");
   const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY);
   const sig = request.headers["stripe-signature"];
 
@@ -20,7 +19,6 @@ export const stripeWebHooks = async (request, response) => {
   try {
     switch (event.type) {
       case "payment_intent.succeeded": {
-        console.log("2");
         const paymentIntent = event.data.object;
         const sessionList = await stripeInstance.checkout.sessions.list({
           payment_intent: paymentIntent.id,
@@ -28,8 +26,8 @@ export const stripeWebHooks = async (request, response) => {
 
         const session = sessionList.data[0];
         const { bookingId } = session.metadata;
-        // console.log("bookingId", bookingId);
-        const value = await Booking.findByIdAndUpdate(
+
+        const value = await Booking.findOneAndUpdate(
           bookingId,
           {
             $set: {
@@ -37,12 +35,9 @@ export const stripeWebHooks = async (request, response) => {
               paymentLink: "",
             },
           },
-          { new: true },
+          { returnDocument: "after" },
         );
 
-        console.log("1", value?._id);
-        console.log("2", value?.isPaid);
-        console.log("3", value);
         break;
       }
 

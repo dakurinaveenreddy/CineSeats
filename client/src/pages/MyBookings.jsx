@@ -21,7 +21,7 @@ const MyBookings = () => {
       const { data } = await axios.get("/api/user/bookings", {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
-      console.log("BOOKING DATA:", JSON.stringify(data.bookings, null, 2));
+
       if (data.success) {
         setBooking(data.bookings);
       }
@@ -76,7 +76,7 @@ const MyBookings = () => {
               {!item.isPaid && (
                 <Link
                   to={item.paymentLink}
-                  classNamse="bg-primary px-4 py-1.5 mb-3 text-sm rounded-full font-medium cursor-pointer"
+                  className="bg-primary px-4 py-1.5 mb-3 text-sm rounded-full font-medium cursor-pointer"
                 >
                   Pay Now
                 </Link>
@@ -84,7 +84,7 @@ const MyBookings = () => {
             </div>
             <div className="text-sm">
               <p>
-                <span className="text-gray">Total Tickets</span>
+                <span className="text-gray">Total Tickets</span>:
                 {item.bookedSeats.length}
               </p>
               <p>

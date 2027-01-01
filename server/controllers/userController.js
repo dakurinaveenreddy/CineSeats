@@ -7,7 +7,7 @@ import Movie from "../models/Movie.js";
 export const getUserBookings = async (req, res) => {
   try {
     const user = req.auth().userId;
-    console.log(user);
+
     const bookings = await Booking.find({ user })
       .populate({
         path: "show",
