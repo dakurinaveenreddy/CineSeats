@@ -83,11 +83,11 @@ const MyBookings = () => {
             </div>
             <div className="text-sm">
               <p>
-                <span className="text-gray">Total Tickets</span>:
+                <span className="text-gray-400 text-sm">Total Tickets</span>: :
                 {item.bookedSeats.length}
               </p>
               <p>
-                <span className="text-gray">Seats Number</span>
+                <span className="text-gray-400 text-sm">Seats Number</span>:
                 {item.bookedSeats.join(",")}
               </p>
             </div>
