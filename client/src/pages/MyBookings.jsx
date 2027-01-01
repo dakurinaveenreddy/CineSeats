@@ -72,7 +72,6 @@ const MyBookings = () => {
                 {currency}
                 {item.amount}
               </p>
-              <p>{`hi ${item.isPaid}`}</p>
               {!item.isPaid && (
                 <Link
                   to={item.paymentLink}
