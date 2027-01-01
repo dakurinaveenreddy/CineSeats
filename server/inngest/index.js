@@ -63,7 +63,7 @@ const releaseSeatsAndDeleteBooking = inngest.createFunction(
 
   async ({ event, step }) => {
     const tenMinutesLater = new Date(Date.now() + 10 * 60 * 1000);
-    await step.sleepUntill("wait-for-10-minutes", tenMinutesLater);
+    await step.sleepUntil("wait-for-10-minutes", tenMinutesLater);
 
     await step.run("check-payment-status", async () => {
       const bookingId = event.data.bookingId;
