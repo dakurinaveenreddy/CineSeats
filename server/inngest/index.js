@@ -58,8 +58,9 @@ const syncUserUpdation = inngest.createFunction(
 const releaseSeatsAndDeleteBooking = inngest.createFunction(
   {
     id: "release-seats-delete-booking",
+    triggers: [{ event: "app/checkpayment" }],
   },
-  { event: "app/checkpayment" },
+
   async ({ event, step }) => {
     const tenMinutesLater = new Date(Date.now() + 10 * 60 * 1000);
     await step.sleepUntill("wait-for-10-minutes", tenMinutesLater);
