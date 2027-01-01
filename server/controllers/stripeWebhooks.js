@@ -26,12 +26,13 @@ export const stripeWebHooks = async (request, response) => {
 
         const session = sessionList.data[0];
         const { bookingId } = session.metadata;
+        console.log(bookingId);
 
-        await Booking.findByIdAndUpdate(bookingId, {
+        const value = await Booking.findByIdAndUpdate(bookingId, {
           isPaid: true,
           paymentLink: "",
         });
-
+        console.log(value);
         break;
       }
 
