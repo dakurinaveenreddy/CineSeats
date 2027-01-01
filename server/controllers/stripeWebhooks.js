@@ -27,16 +27,10 @@ export const stripeWebHooks = async (request, response) => {
         const session = sessionList.data[0];
         const { bookingId } = session.metadata;
 
-        const value = await Booking.findOneAndUpdate(
-          bookingId,
-          {
-            $set: {
-              isPaid: true,
-              paymentLink: "",
-            },
-          },
-          { returnDocument: "after" },
-        );
+        await Booking.findByIdAndUpdate(bookingId, {
+          isPaid: true,
+          paymentLink: "",
+        });
 
         break;
       }
@@ -47,7 +41,7 @@ export const stripeWebHooks = async (request, response) => {
 
     response.json({ received: true });
   } catch (error) {
-    console.error("Webhook processing error", err);
+    console.error("Webhook processing error", error);
     response.status(500).send("Internal Server Error");
   }
 };
