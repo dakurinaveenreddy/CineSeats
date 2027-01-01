@@ -1,5 +1,6 @@
 import stripe from "stripe";
 import Booking from "../models/Booking.js";
+import { inngest } from "../inngest/index.js";
 export const stripeWebHooks = async (request, response) => {
   const stripeInstance = new stripe(process.env.STRIPE_SECRET_KEY);
   const sig = request.headers["stripe-signature"];
@@ -39,7 +40,13 @@ export const stripeWebHooks = async (request, response) => {
           isPaid: true,
           paymentLink: "",
         });
-        console.log(value);
+
+        //send Confirmation Email
+        await inngest.send({
+          name: "app/show.booked",
+          data: { bookingId },
+        });
+
         break;
       }
 

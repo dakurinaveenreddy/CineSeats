@@ -20,6 +20,7 @@
     "express": "^5.3.0",
     "inngest": "^4.27.0",
     "mongoose": "^9.13.4",
+    "nodemailer": "^11.4.1",
     "stripe": "^23.4.0",
     "svix": "^2.12.0"
   },
