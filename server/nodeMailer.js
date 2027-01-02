@@ -10,8 +10,6 @@ const transporter = nodemailer.createTransport({
 });
 
 const sendEmail = async ({ to, subject, body }) => {
-  console.log("FINAL BODY:", string);
-  console.log("BODY TYPE:", typeof body);
   const response = await transporter.sendMail({
     from: process.env.SENDER_EMAIL,
     to,
