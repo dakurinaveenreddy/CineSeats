@@ -102,19 +102,20 @@ const sendBookingConfirmationEmail = inngest.createFunction(
     await sendEmail({
       to: booking.user.email,
       subject: `Payment Confirmation:${booking.show.movie.title} booked!`,
-      body: `‹div style="font-family: Arial, sans-serif; line-height: 1.5;">
+      body: `‹div>
      ‹h2>Hi ${booking.user.name},‹/h2>
-      ‹p›Your booking for ‹strong style="color: #F84565;">${booking.show.movie.title}i‹/strong> is confirmed.‹/p›
-      <p>
- ‹strong>Date:</strong> ${new Date(
-   booking.show.showDateTime,
- ).toLocaleDateString("en-US", { timeZone: "Asia/Kolkata" })}<br/>
- ‹strong>Time:‹/strong› ${new Date(
-   booking.show.showDateTime,
- ).toLocaleTimeString("en-US", { timeZone: "Asia/Kolkata" })}
- </p>
-      
- <p>Enjoy the show! •</p>
+      ‹p›Your booking for ‹strong>${booking.show.movie.title}‹/strong> is confirmed.‹/p›
+      <p><br>
+ <p>Date:</p> ${new Date(booking.show.showDateTime).toLocaleDateString(
+   "en-US",
+   { timeZone: "Asia/Kolkata" },
+ )}<br/>
+ <p>Time:‹/p› ${new Date(booking.show.showDateTime).toLocaleTimeString(
+   "en-US",
+   { timeZone: "Asia/Kolkata" },
+ )}
+ </p><br>     
+ <p>Enjoy the show!•</p>
  ‹p>Thanks for booking with us!<br/>- QuickShow Team</p>
  </div>|`,
     });
