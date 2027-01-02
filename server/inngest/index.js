@@ -120,7 +120,7 @@ const sendBookingConfirmationEmail = inngest.createFunction(
 
 // Inngest Function to send reminders
 const sendShowReminder = inngest.createFunction(
-  { id: "send-show-reminder", triggers: [{ cron: "0*/8 * * *" }] },
+  { id: "send-show-reminder", triggers: [{ cron: "0 0,8,16 * * *" }] },
 
   async ({ step }) => {
     const now = new Date();
