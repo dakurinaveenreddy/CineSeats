@@ -21,6 +21,7 @@ const checkSeatsAvailability = async (showId, selectedSeats) => {
 export const createBooking = async (req, res) => {
   try {
     const { userId } = req.auth();
+    console.log("booking USER ID:", userId);
     const { showId, selectedSeats } = req.body;
     const { origin } = req.headers;
 
