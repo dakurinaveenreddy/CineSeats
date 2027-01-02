@@ -16,7 +16,7 @@ const sendEmail = async ({ to, subject, body }) => {
     from: process.env.SENDER_EMAIL,
     to,
     subject,
-    html: body,
+    html: `<h1>Hello Naveen</h1><p>HTML EMAIL TEST</P>`,
   });
   return response;
 };
