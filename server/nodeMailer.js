@@ -10,6 +10,7 @@ const transporter = nodemailer.createTransport({
 });
 
 const sendEmail = async ({ to, subject, body }) => {
+  console.log("BODY PREFIX:", JSON.stringify(body.slice(0, 150)));
   console.log("BODY TYPE:", typeof body);
 
   console.log("STARTS WITH HTML:", body.trimStart().startsWith("<div"));
