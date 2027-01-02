@@ -10,14 +10,8 @@ const transporter = nodemailer.createTransport({
 });
 
 const sendEmail = async ({ to, subject, body }) => {
-  console.log("BODY PREFIX:", JSON.stringify(body.slice(0, 150)));
+  console.log("FINAL BODY:", body);
   console.log("BODY TYPE:", typeof body);
-
-  console.log("STARTS WITH HTML:", body.trimStart().startsWith("<div"));
-
-  console.log("HAS NORMAL H2:", body.includes("<h2>"));
-
-  console.log("HAS ESCAPED H2:", body.includes("&lt;h2&gt;"));
   const response = await transporter.sendMail({
     from: process.env.SENDER_EMAIL,
     to,
